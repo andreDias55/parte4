@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <style>
+        body {
+            text-align: center;
+        }
+
+        .container {
+            border: 1px solid black;
+            margin: 100px auto;
+            width: 250px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: lightgray;
+        }
+
+        #mensagem {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Login</h1>
+
+        <input type="text" id="usuario" placeholder="Usuário"><br><br>
+        <input type="password" id="senha" placeholder="Senha"><br><br>
+
+        <button onclick="fazerLogin()">Entrar</button>
+
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        function fazerLogin() {
+            let usuario = document.getElementById("usuario").value;
+            let senha = document.getElementById("senha").value;
+
+            // validação
+            if (usuario === "" || senha === "") {
+                document.getElementById("mensagem").innerText = "Preencha todos os campos!";
+                return;
+            }
+
+            // verificação simples
+            if (usuario === "admin" && senha === "123") {
+                alert("Login realizado com sucesso!");
+                window.location.href = "page.html";
+            } else {
+                document.getElementById("mensagem").innerText = "Usuário ou senha incorretos!";
+            }
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+}
